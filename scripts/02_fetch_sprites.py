@@ -17,6 +17,10 @@ SOURCES = {
         "https://raw.githubusercontent.com/PokeAPI/sprites/master/"
         "sprites/pokemon/versions/generation-vii/icons/{id}.png"
     ),
+    "black-white": (
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/"
+        "sprites/pokemon/versions/generation-v/black-white/{id}.png"
+    ),
 }
 
 # 12 recognizable Pokémon for the visual readability test

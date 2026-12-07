@@ -3,3 +3,4 @@
 *.pt
 .env
 .venv*/
+src/models/__pycache__/
