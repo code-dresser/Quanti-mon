@@ -4,3 +4,4 @@
 .env
 .venv*/
 src/*/__pycache__/
+assets/refined/**/*.png

@@ -1,0 +1,283 @@
+{
+  "backend": "ibm_marrakesh",
+  "qpu_job_id": "dcd6o3ntgevs73f20gs0",
+  "model": "google/gemini-nano-banana-3",
+  "resolution": "1K",
+  "slots": {
+    "00": {
+      "slot": 0,
+      "file": "slot_00.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9907,
+      "color_corr": 0.9082,
+      "flagged": false
+    },
+    "02": {
+      "slot": 2,
+      "file": "slot_02.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9349,
+      "color_corr": 0.8316,
+      "flagged": false
+    },
+    "07": {
+      "slot": 7,
+      "file": "slot_07.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9465,
+      "color_corr": 0.906,
+      "flagged": false
+    },
+    "09": {
+      "slot": 9,
+      "file": "slot_09.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.944,
+      "color_corr": 0.8632,
+      "flagged": false
+    },
+    "01": {
+      "slot": 1,
+      "file": "slot_01.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9288,
+      "color_corr": 0.8848,
+      "flagged": false
+    },
+    "03": {
+      "slot": 3,
+      "file": "slot_03.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9293,
+      "color_corr": 0.8088,
+      "flagged": false
+    },
+    "04": {
+      "slot": 4,
+      "file": "slot_04.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.95,
+      "color_corr": 0.9231,
+      "flagged": false
+    },
+    "05": {
+      "slot": 5,
+      "file": "slot_05.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9176,
+      "color_corr": 0.9003,
+      "flagged": false
+    },
+    "06": {
+      "slot": 6,
+      "file": "slot_06.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9254,
+      "color_corr": 0.8237,
+      "flagged": false
+    },
+    "08": {
+      "slot": 8,
+      "file": "slot_08.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.947,
+      "color_corr": 0.8527,
+      "flagged": false
+    },
+    "10": {
+      "slot": 10,
+      "file": "slot_10.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.8812,
+      "color_corr": 0.8284,
+      "flagged": false
+    },
+    "11": {
+      "slot": 11,
+      "file": "slot_11.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9222,
+      "color_corr": 0.8396,
+      "flagged": false
+    },
+    "12": {
+      "slot": 12,
+      "file": "slot_12.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9286,
+      "color_corr": 0.694,
+      "flagged": false
+    },
+    "13": {
+      "slot": 13,
+      "file": "slot_13.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9635,
+      "color_corr": 0.8129,
+      "flagged": false
+    },
+    "14": {
+      "slot": 14,
+      "file": "slot_14.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9522,
+      "color_corr": 0.8142,
+      "flagged": false
+    },
+    "15": {
+      "slot": 15,
+      "file": "slot_15.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9417,
+      "color_corr": 0.8493,
+      "flagged": false
+    },
+    "16": {
+      "slot": 16,
+      "file": "slot_16.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9278,
+      "color_corr": 0.858,
+      "flagged": false
+    },
+    "17": {
+      "slot": 17,
+      "file": "slot_17.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.7689,
+      "color_corr": 0.7686,
+      "flagged": false
+    },
+    "18": {
+      "slot": 18,
+      "file": "slot_18.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9567,
+      "color_corr": 0.8129,
+      "flagged": false
+    },
+    "19": {
+      "slot": 19,
+      "file": "slot_19.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9436,
+      "color_corr": 0.8944,
+      "flagged": false
+    },
+    "20": {
+      "slot": 20,
+      "file": "slot_20.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.7855,
+      "color_corr": 0.7616,
+      "flagged": false
+    },
+    "21": {
+      "slot": 21,
+      "file": "slot_21.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.8738,
+      "color_corr": 0.8396,
+      "flagged": false
+    },
+    "22": {
+      "slot": 22,
+      "file": "slot_22.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9361,
+      "color_corr": 0.8196,
+      "flagged": false
+    },
+    "23": {
+      "slot": 23,
+      "file": "slot_23.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9698,
+      "color_corr": 0.9133,
+      "flagged": false
+    },
+    "24": {
+      "slot": 24,
+      "file": "slot_24.png",
+      "provider": "openrouter:google/gemini-nano-banana-3",
+      "input_mode": "raw",
+      "resolution": "1K",
+      "transparent": false,
+      "iou": 0.9645,
+      "color_corr": 0.8212,
+      "flagged": false
+    }
+  }
+}
