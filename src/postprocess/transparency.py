@@ -29,7 +29,7 @@ def strip_white_background(
 
     # 1. Exterior flood-fill from all 4 borders through near-white low-chroma pixels
     bg_cand = (min_rgb >= white_thresh) & (chroma <= chroma_thresh)
-    mask_pil = Image.fromarray(np.where(bg_cand, 255, 0).astype(np.uint8), mode="L")
+    mask_pil = Image.fromarray(np.where(bg_cand, 255, 0).astype(np.uint8), mode="L").copy()
 
     for x in range(w):
         if mask_pil.getpixel((x, 0)) == 255:
@@ -49,7 +49,7 @@ def strip_white_background(
         min_hole_area = max(24, int(min_hole_area_frac * h * w))
         strict_cand = (~bg_mask) & (min_rgb >= hole_white_thresh) & (chroma <= hole_chroma_thresh)
         if strict_cand.any():
-            strict_pil = Image.fromarray(np.where(strict_cand, 255, 0).astype(np.uint8), mode="L")
+            strict_pil = Image.fromarray(np.where(strict_cand, 255, 0).astype(np.uint8), mode="L").copy()
             for _ in range(64):
                 cur = np.asarray(strict_pil)
                 rem = np.flatnonzero(cur == 255)
@@ -118,5 +118,5 @@ def center_and_pad_rgba(
     canvas = Image.new("RGBA", (out_size, out_size), (0, 0, 0, 0))
     offset_x = (out_size - new_w) // 2
     offset_y = (out_size - new_h) // 2
-    canvas.paste(resized, (offset_x, offset_y), resized)
+    canvas.paste(resized, (offset_x, offset_y))
     return canvas
