@@ -150,25 +150,10 @@ def main() -> None:
             {
                 "dex_number": dex_num,
                 "dex_id": dex_id,
-                "qpu_slot": slot,
                 "name": name,
                 "type": q_type,
                 "habitat": habitat,
                 "description": desc,
-                "lore_source": "starter",
-                "sprites": {
-                    "remastered": f"assets/sprites/remastered/{dex_id}.png",
-                    "crisp": f"assets/sprites/crisp/{dex_id}.png",
-                    "raw": f"assets/sprites/raw/{dex_id}.png",
-                },
-                "quantum": {
-                    "backend": qpu_meta["backend"],
-                    "job_id": qpu_meta["job_id"],
-                    "shots": qpu_meta["shots"],
-                    "latent_drift_l2": round(float(l2_drifts[slot]), 3),
-                    "silhouette_iou": ref_info.get("iou"),
-                    "color_corr": ref_info.get("color_corr"),
-                },
             }
         )
         qa_images.append((dex_num, name, remaster_web))
@@ -177,16 +162,6 @@ def main() -> None:
     # Save web/data/pokedex.json
     pokedex_payload = {
         "project": "Quanti-mons Creature Dex",
-        "hardware": {
-            "backend": qpu_meta["backend"],
-            "job_id": qpu_meta["job_id"],
-            "shots": qpu_meta["shots"],
-            "n_qubits": 8,
-            "trainable_params": 160,
-            "held_out_mmd_quantum": 0.0062,
-            "held_out_mmd_classical_156p": 0.0661,
-            "held_out_mmd_classical_6k": 0.0051,
-        },
         "type_themes": TYPE_THEMES,
         "creatures": creatures,
     }

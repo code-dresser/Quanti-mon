@@ -1,642 +1,297 @@
 {
   "project": "Quanti-mons Creature Dex",
-  "hardware": {
-    "backend": "ibm_marrakesh",
-    "job_id": "dcd6o3ntgevs73f20gs0",
-    "shots": 4096,
-    "n_qubits": 8,
-    "trainable_params": 160,
-    "held_out_mmd_quantum": 0.0062,
-    "held_out_mmd_classical_156p": 0.0661,
-    "held_out_mmd_classical_6k": 0.0051
-  },
   "type_themes": {
-    "Aqua": {
-      "ray_a": "#d6f0ff",
-      "ray_b": "#bce5ff",
-      "pill": "#7cc6fe"
+    "Normal": {
+      "ray_a": "#f3f1e8",
+      "ray_b": "#e6e2d3",
+      "pill": "#c4bfa8"
     },
-    "Ember": {
+    "Fire": {
       "ray_a": "#ffe6d1",
       "ray_b": "#ffd3b3",
-      "pill": "#ff8f70"
+      "pill": "#ff9166"
     },
-    "Flora": {
-      "ray_a": "#dff7d6",
-      "ray_b": "#c6efb8",
-      "pill": "#7bd389"
+    "Water": {
+      "ray_a": "#d6f0ff",
+      "ray_b": "#bce5ff",
+      "pill": "#68b5ff"
     },
-    "Frost": {
-      "ray_a": "#dff8ff",
-      "ray_b": "#c4eeff",
-      "pill": "#7dd3fc"
-    },
-    "Gale": {
-      "ray_a": "#e6f5ec",
-      "ray_b": "#cfead9",
-      "pill": "#86cfa8"
-    },
-    "Iron": {
-      "ray_a": "#e8edf5",
-      "ray_b": "#d5deec",
-      "pill": "#94a3b8"
-    },
-    "Mystic": {
-      "ray_a": "#f8e1ff",
-      "ray_b": "#efc7ff",
-      "pill": "#e892ff"
-    },
-    "Shadow": {
-      "ray_a": "#e5e0f8",
-      "ray_b": "#d1c7f2",
-      "pill": "#a78bfa"
-    },
-    "Spark": {
+    "Electric": {
       "ray_a": "#fff6c2",
       "ray_b": "#ffec99",
-      "pill": "#ffd659"
+      "pill": "#ffd94a"
     },
-    "Terra": {
-      "ray_a": "#f5e6d3",
-      "ray_b": "#ead2b5",
-      "pill": "#d9a066"
+    "Grass": {
+      "ray_a": "#dff7d6",
+      "ray_b": "#c6efb8",
+      "pill": "#78d478"
+    },
+    "Ice": {
+      "ray_a": "#def9ff",
+      "ray_b": "#c2f0fc",
+      "pill": "#7ee0f0"
+    },
+    "Fighting": {
+      "ray_a": "#ffe0dc",
+      "ray_b": "#ffc8c2",
+      "pill": "#e8786d"
+    },
+    "Poison": {
+      "ray_a": "#f2ddff",
+      "ray_b": "#e4c4fa",
+      "pill": "#c47ae8"
+    },
+    "Ground": {
+      "ray_a": "#f6e7cf",
+      "ray_b": "#ebd4b0",
+      "pill": "#e0b36e"
+    },
+    "Flying": {
+      "ray_a": "#e4ecff",
+      "ray_b": "#cfdcff",
+      "pill": "#9ab3ff"
+    },
+    "Psychic": {
+      "ray_a": "#ffe0ee",
+      "ray_b": "#ffc7df",
+      "pill": "#ff7eb3"
+    },
+    "Bug": {
+      "ray_a": "#edf7c8",
+      "ray_b": "#dfeeab",
+      "pill": "#aecd4e"
+    },
+    "Rock": {
+      "ray_a": "#efe8d8",
+      "ray_b": "#e0d5be",
+      "pill": "#c7b483"
+    },
+    "Ghost": {
+      "ray_a": "#e6e0fa",
+      "ray_b": "#d4caf5",
+      "pill": "#9b87d6"
+    },
+    "Dragon": {
+      "ray_a": "#e0e3ff",
+      "ray_b": "#cad0ff",
+      "pill": "#848dff"
+    },
+    "Dark": {
+      "ray_a": "#e3dfe8",
+      "ray_b": "#d1cadb",
+      "pill": "#8c7f99"
+    },
+    "Steel": {
+      "ray_a": "#e6edf5",
+      "ray_b": "#d2dfec",
+      "pill": "#9cb3c9"
+    },
+    "Fairy": {
+      "ray_a": "#ffe3f2",
+      "ray_b": "#ffcae6",
+      "pill": "#f79ac8"
     }
   },
   "creatures": [
     {
       "dex_number": 1,
       "dex_id": "001",
-      "qpu_slot": 0,
       "name": "Mossgolem",
-      "type": "Aqua",
+      "type": "Water",
       "habitat": "crystal-cavern",
-      "description": "An armored tide-walker with a glowing amber core and a moss club on its shoulder.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/001.png",
-        "crisp": "assets/sprites/crisp/001.png",
-        "raw": "assets/sprites/raw/001.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.794,
-        "silhouette_iou": 0.9907,
-        "color_corr": 0.9082
-      }
+      "description": "An armored tide-walker with a glowing amber core and a moss club on its shoulder."
     },
     {
       "dex_number": 2,
       "dex_id": "002",
-      "qpu_slot": 1,
       "name": "Fizzimp",
-      "type": "Mystic",
+      "type": "Fairy",
       "habitat": "starlight-meadow",
-      "description": "A mischievous magenta sprite whose horns crackle whenever it laughs.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/002.png",
-        "crisp": "assets/sprites/crisp/002.png",
-        "raw": "assets/sprites/raw/002.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.599,
-        "silhouette_iou": 0.9288,
-        "color_corr": 0.8848
-      }
+      "description": "A mischievous magenta sprite whose horns crackle whenever it laughs."
     },
     {
       "dex_number": 3,
       "dex_id": "003",
-      "qpu_slot": 2,
       "name": "Twinkit",
-      "type": "Ember",
+      "type": "Fire",
       "habitat": "ember-highlands",
-      "description": "Two inseparable foxes linked by their tails; they debate every turn before dashing.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/003.png",
-        "crisp": "assets/sprites/crisp/003.png",
-        "raw": "assets/sprites/raw/003.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.453,
-        "silhouette_iou": 0.9349,
-        "color_corr": 0.8316
-      }
+      "description": "Two inseparable foxes linked by their tails; they debate every turn before dashing."
     },
     {
       "dex_number": 4,
       "dex_id": "004",
-      "qpu_slot": 3,
       "name": "Bonkinder",
-      "type": "Ember",
+      "type": "Fire",
       "habitat": "ember-highlands",
-      "description": "Carries a tiny wooden mallet everywhere and taps rocks to hear sparks chime.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/004.png",
-        "crisp": "assets/sprites/crisp/004.png",
-        "raw": "assets/sprites/raw/004.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.656,
-        "silhouette_iou": 0.9293,
-        "color_corr": 0.8088
-      }
+      "description": "Carries a tiny wooden mallet everywhere and taps rocks to hear sparks chime."
     },
     {
       "dex_number": 5,
       "dex_id": "005",
-      "qpu_slot": 4,
       "name": "Amethor",
-      "type": "Mystic",
+      "type": "Rock",
       "habitat": "crystal-cavern",
-      "description": "Plated in crystalline violet shells that hum softly in deep caves.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/005.png",
-        "crisp": "assets/sprites/crisp/005.png",
-        "raw": "assets/sprites/raw/005.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.83,
-        "silhouette_iou": 0.95,
-        "color_corr": 0.9231
-      }
+      "description": "Plated in crystalline violet shells that hum softly in deep caves."
     },
     {
       "dex_number": 6,
       "dex_id": "006",
-      "qpu_slot": 5,
       "name": "Cinderag",
-      "type": "Terra",
+      "type": "Ground",
       "habitat": "ember-highlands",
-      "description": "Charges headfirst through rocky ridges, kicking up warm amber dust.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/006.png",
-        "crisp": "assets/sprites/crisp/006.png",
-        "raw": "assets/sprites/raw/006.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.562,
-        "silhouette_iou": 0.9176,
-        "color_corr": 0.9003
-      }
+      "description": "Charges headfirst through rocky ridges, kicking up warm amber dust."
     },
     {
       "dex_number": 7,
       "dex_id": "007",
-      "qpu_slot": 6,
       "name": "Galehawk",
-      "type": "Gale",
+      "type": "Flying",
       "habitat": "whispering-canopy",
-      "description": "Glides down from high cliffs and punches gusts of wind with its feathered fists.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/007.png",
-        "crisp": "assets/sprites/crisp/007.png",
-        "raw": "assets/sprites/raw/007.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.653,
-        "silhouette_iou": 0.9254,
-        "color_corr": 0.8237
-      }
+      "description": "Glides down from high cliffs and punches gusts of wind with its feathered fists."
     },
     {
       "dex_number": 8,
       "dex_id": "008",
-      "qpu_slot": 7,
       "name": "Capshroom",
-      "type": "Terra",
+      "type": "Poison",
       "habitat": "whispering-canopy",
-      "description": "A curious snouted runner that carries a sturdy red-capped mushroom on its back.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/008.png",
-        "crisp": "assets/sprites/crisp/008.png",
-        "raw": "assets/sprites/raw/008.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.642,
-        "silhouette_iou": 0.9465,
-        "color_corr": 0.906
-      }
+      "description": "A curious snouted runner that carries a sturdy red-capped mushroom on its back."
     },
     {
       "dex_number": 9,
       "dex_id": "009",
-      "qpu_slot": 8,
       "name": "Umbraclaw",
-      "type": "Shadow",
+      "type": "Dark",
       "habitat": "crystal-cavern",
-      "description": "Its armored shoulders glow crimson when patrolling dark caverns at dusk.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/009.png",
-        "crisp": "assets/sprites/crisp/009.png",
-        "raw": "assets/sprites/raw/009.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.442,
-        "silhouette_iou": 0.947,
-        "color_corr": 0.8527
-      }
+      "description": "Its armored shoulders glow crimson when patrolling dark caverns at dusk."
     },
     {
       "dex_number": 10,
       "dex_id": "010",
-      "qpu_slot": 9,
       "name": "Leafblade",
-      "type": "Flora",
+      "type": "Grass",
       "habitat": "whispering-canopy",
-      "description": "Hones the pale blade on its forearm against sunlit bamboo stalks.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/010.png",
-        "crisp": "assets/sprites/crisp/010.png",
-        "raw": "assets/sprites/raw/010.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.545,
-        "silhouette_iou": 0.944,
-        "color_corr": 0.8632
-      }
+      "description": "Hones the pale blade on its forearm against sunlit bamboo stalks."
     },
     {
       "dex_number": 11,
       "dex_id": "011",
-      "qpu_slot": 10,
       "name": "Aegisbug",
-      "type": "Iron",
+      "type": "Bug",
       "habitat": "ember-highlands",
-      "description": "Locks its horned crest and tower shield together to block rolling boulders.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/011.png",
-        "crisp": "assets/sprites/crisp/011.png",
-        "raw": "assets/sprites/raw/011.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.49,
-        "silhouette_iou": 0.8812,
-        "color_corr": 0.8284
-      }
+      "description": "Locks its horned crest and tower shield together to block rolling boulders."
     },
     {
       "dex_number": 12,
       "dex_id": "012",
-      "qpu_slot": 11,
       "name": "Puffberry",
-      "type": "Mystic",
+      "type": "Fairy",
       "habitat": "starlight-meadow",
-      "description": "Floats lazily on warm breezes, leaving a faint scent of sweet berries.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/012.png",
-        "crisp": "assets/sprites/crisp/012.png",
-        "raw": "assets/sprites/raw/012.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.632,
-        "silhouette_iou": 0.9222,
-        "color_corr": 0.8396
-      }
+      "description": "Floats lazily on warm breezes, leaving a faint scent of sweet berries."
     },
     {
       "dex_number": 13,
       "dex_id": "013",
-      "qpu_slot": 12,
       "name": "Axoflutter",
-      "type": "Aqua",
+      "type": "Water",
       "habitat": "starlight-meadow",
-      "description": "Skims across shallow moonlit pools using its ribbon-like lavender fins.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/013.png",
-        "crisp": "assets/sprites/crisp/013.png",
-        "raw": "assets/sprites/raw/013.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.734,
-        "silhouette_iou": 0.9286,
-        "color_corr": 0.694
-      }
+      "description": "Skims across shallow moonlit pools using its ribbon-like lavender fins."
     },
     {
       "dex_number": 14,
       "dex_id": "014",
-      "qpu_slot": 13,
       "name": "Plumekit",
-      "type": "Gale",
+      "type": "Normal",
       "habitat": "whispering-canopy",
-      "description": "Perches quietly in tall pines, mimicking the calls of forest travelers.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/014.png",
-        "crisp": "assets/sprites/crisp/014.png",
-        "raw": "assets/sprites/raw/014.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.547,
-        "silhouette_iou": 0.9635,
-        "color_corr": 0.8129
-      }
+      "description": "Perches quietly in tall pines, mimicking the calls of forest travelers."
     },
     {
       "dex_number": 15,
       "dex_id": "015",
-      "qpu_slot": 14,
       "name": "Petalbee",
-      "type": "Flora",
+      "type": "Bug",
       "habitat": "starlight-meadow",
-      "description": "Collects shimmering nectar dust on its oversized pastel ears.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/015.png",
-        "crisp": "assets/sprites/crisp/015.png",
-        "raw": "assets/sprites/raw/015.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.571,
-        "silhouette_iou": 0.9522,
-        "color_corr": 0.8142
-      }
+      "description": "Collects shimmering nectar dust on its oversized pastel ears."
     },
     {
       "dex_number": 16,
       "dex_id": "016",
-      "qpu_slot": 15,
       "name": "Blushdrake",
-      "type": "Ember",
+      "type": "Dragon",
       "habitat": "ember-highlands",
-      "description": "A gentle pastel wyrm whose scales warm up like sunlit sandstone.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/016.png",
-        "crisp": "assets/sprites/crisp/016.png",
-        "raw": "assets/sprites/raw/016.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.658,
-        "silhouette_iou": 0.9417,
-        "color_corr": 0.8493
-      }
+      "description": "A gentle pastel wyrm whose scales warm up like sunlit sandstone."
     },
     {
       "dex_number": 17,
       "dex_id": "017",
-      "qpu_slot": 16,
       "name": "Vergriff",
-      "type": "Gale",
+      "type": "Flying",
       "habitat": "whispering-canopy",
-      "description": "Its curved emerald crest slices cleanly through dense canopy gusts.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/017.png",
-        "crisp": "assets/sprites/crisp/017.png",
-        "raw": "assets/sprites/raw/017.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.782,
-        "silhouette_iou": 0.9278,
-        "color_corr": 0.858
-      }
+      "description": "Its curved emerald crest slices cleanly through dense canopy gusts."
     },
     {
       "dex_number": 18,
       "dex_id": "018",
-      "qpu_slot": 17,
       "name": "Voltiram",
-      "type": "Spark",
+      "type": "Electric",
       "habitat": "starlight-meadow",
-      "description": "Fluffy blush wool stores static; brushing it sends tiny sparks dancing.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/018.png",
-        "crisp": "assets/sprites/crisp/018.png",
-        "raw": "assets/sprites/raw/018.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.585,
-        "silhouette_iou": 0.7689,
-        "color_corr": 0.7686
-      }
+      "description": "Fluffy blush wool stores static; brushing it sends tiny sparks dancing."
     },
     {
       "dex_number": 19,
       "dex_id": "019",
-      "qpu_slot": 18,
       "name": "Pebblefist",
-      "type": "Terra",
+      "type": "Fighting",
       "habitat": "crystal-cavern",
-      "description": "Pounds cavern floors with its oversized stone gauntlets to signal friends.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/019.png",
-        "crisp": "assets/sprites/crisp/019.png",
-        "raw": "assets/sprites/raw/019.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.715,
-        "silhouette_iou": 0.9567,
-        "color_corr": 0.8129
-      }
+      "description": "Pounds cavern floors with its oversized stone gauntlets to signal friends."
     },
     {
       "dex_number": 20,
       "dex_id": "020",
-      "qpu_slot": 19,
       "name": "Tapicryst",
-      "type": "Mystic",
+      "type": "Psychic",
       "habitat": "crystal-cavern",
-      "description": "Uses its glowing crystal tail like a lantern while sniffing out shiny pebbles.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/020.png",
-        "crisp": "assets/sprites/crisp/020.png",
-        "raw": "assets/sprites/raw/020.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.726,
-        "silhouette_iou": 0.9436,
-        "color_corr": 0.8944
-      }
+      "description": "Uses its glowing crystal tail like a lantern while sniffing out shiny pebbles."
     },
     {
       "dex_number": 21,
       "dex_id": "021",
-      "qpu_slot": 20,
       "name": "Glaciokaju",
-      "type": "Frost",
+      "type": "Ice",
       "habitat": "frost-peak",
-      "description": "Jagged steel-blue spines freeze moisture out of the mountain air on contact.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/021.png",
-        "crisp": "assets/sprites/crisp/021.png",
-        "raw": "assets/sprites/raw/021.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.765,
-        "silhouette_iou": 0.7855,
-        "color_corr": 0.7616
-      }
+      "description": "Jagged steel-blue spines freeze moisture out of the mountain air on contact."
     },
     {
       "dex_number": 22,
       "dex_id": "022",
-      "qpu_slot": 21,
       "name": "Hookpang",
-      "type": "Iron",
+      "type": "Steel",
       "habitat": "ember-highlands",
-      "description": "Swings an iron hook-flail with surprising precision to fish up rare ores.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/022.png",
-        "crisp": "assets/sprites/crisp/022.png",
-        "raw": "assets/sprites/raw/022.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.694,
-        "silhouette_iou": 0.8738,
-        "color_corr": 0.8396
-      }
+      "description": "Swings an iron hook-flail with surprising precision to fish up rare ores."
     },
     {
       "dex_number": 23,
       "dex_id": "023",
-      "qpu_slot": 22,
       "name": "Glimmage",
-      "type": "Spark",
+      "type": "Psychic",
       "habitat": "starlight-meadow",
-      "description": "A starry-cloaked trickster that juggles tiny arcs of golden light.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/023.png",
-        "crisp": "assets/sprites/crisp/023.png",
-        "raw": "assets/sprites/raw/023.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.625,
-        "silhouette_iou": 0.9361,
-        "color_corr": 0.8196
-      }
+      "description": "A starry-cloaked trickster that juggles tiny arcs of golden light."
     },
     {
       "dex_number": 24,
       "dex_id": "024",
-      "qpu_slot": 23,
       "name": "Cowlwisp",
-      "type": "Shadow",
+      "type": "Ghost",
       "habitat": "frost-peak",
-      "description": "Drifts silently through snowy passes under a tattered mossy hood.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/024.png",
-        "crisp": "assets/sprites/crisp/024.png",
-        "raw": "assets/sprites/raw/024.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.559,
-        "silhouette_iou": 0.9698,
-        "color_corr": 0.9133
-      }
+      "description": "Drifts silently through snowy passes under a tattered mossy hood."
     },
     {
       "dex_number": 25,
       "dex_id": "025",
-      "qpu_slot": 24,
       "name": "Thornlance",
-      "type": "Flora",
+      "type": "Grass",
       "habitat": "whispering-canopy",
-      "description": "Guards mossy clearings with its pearlescent horn-lance held at the ready.",
-      "lore_source": "starter",
-      "sprites": {
-        "remastered": "assets/sprites/remastered/025.png",
-        "crisp": "assets/sprites/crisp/025.png",
-        "raw": "assets/sprites/raw/025.png"
-      },
-      "quantum": {
-        "backend": "ibm_marrakesh",
-        "job_id": "dcd6o3ntgevs73f20gs0",
-        "shots": 4096,
-        "latent_drift_l2": 0.897,
-        "silhouette_iou": 0.9645,
-        "color_corr": 0.8212
-      }
+      "description": "Guards mossy clearings with its pearlescent horn-lance held at the ready."
     }
   ]
 }
