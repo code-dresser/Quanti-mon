@@ -898,3 +898,275 @@ body.page-home .nav-pills {
 body.is-centered-view .main-container {
   justify-content: center;
 }
+
+
+/* =========================================================
+   ABOUT PAGE (Lab Notes + Meet the Trainer + Devlog)
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-card {
+  background: var(--card-white);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 0 7px 0 var(--ink);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-devlog {
+  background: #fff6cc;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.about-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.about-title {
+  margin: 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.about-intro {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: #4a567d;
+}
+
+/* Hardware stat pills */
+.stat-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stat-pill {
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+}
+
+.pill-purple { background: #e3dcff; }
+.pill-gold   { background: #fff099; }
+.pill-mint   { background: #c5f5d7; }
+
+/* 4-step recipe list */
+.recipe-list {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.recipe-item {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  background: #f5f9ff;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 9px 12px;
+}
+
+.recipe-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.num-1 { background: #ded8ff; }
+.num-2 { background: #bae3ff; }
+.num-3 { background: #fff099; }
+.num-4 { background: #ffc9da; }
+
+.recipe-heading {
+  margin: 0 0 2px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.recipe-text {
+  margin: 0;
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #46527a;
+}
+
+/* Meet the Trainer card */
+.trainer-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.trainer-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  border: 3.5px solid var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  background: repeating-conic-gradient(
+    from -7.5deg,
+    var(--ray-a) 0deg 15deg,
+    var(--ray-b) 15deg 30deg
+  );
+  transition: transform 0.14s ease;
+}
+
+.trainer-avatar:hover {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.trainer-avatar img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  transform-origin: bottom center;
+  animation: idle-bounce 2.6s ease-in-out infinite;
+}
+
+.partner-tag {
+  position: absolute;
+  bottom: -9px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.trainer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trainer-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #5b6891;
+}
+
+.trainer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.mini-link {
+
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease; 
+}
+
+.mini-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.link-dark { background: #353f63; color: #ffffff; }
+.link-blue { background: #68b5ff; color: #ffffff; text-shadow: 0 1px 0 rgba(53, 63, 99, 0.3); }
+
+.trainer-bio,
+.devlog-text {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.46;
+  color: #3f4b74;
+}
+
+/* Devlog glossy console buttons */
+.devlog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cta-sm {
+  font-size: 0.94rem;
+  padding: 8px 18px;
+  border-width: 3px;
+}
+
+.cta-purple {
+  background: #9b7bff;
+  color: #ffffff;
+  text-shadow: 0 1.5px 0 rgba(53, 63, 99, 0.35);
+}
+
+.cta-gold {
+  background: #ffd447;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trainer-avatar img {
+    animation: none;
+  }
+}
