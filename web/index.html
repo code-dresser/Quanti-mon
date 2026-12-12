@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quanti-mons — Creature Dex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-home is-centered-view">
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="logo-link" href="#home" aria-label="Return to Quanti-mons Home">
+        <span class="logo-title">Quanti-mons</span>
+        <span class="logo-subtitle">CREATURE DEX</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Primary navigation">
+        <!-- <a class="nav-pill nav-home" data-route="home" href="#home">Home</a> -->
+        <a class="nav-pill nav-dex" data-route="dex" href="#dex">Q-Dex</a>
+        <a class="nav-pill nav-habitats" data-route="habitats" href="#habitats">Habitats</a>
+        <a class="nav-pill nav-trainers" data-route="trainers" href="#trainers">Trainers</a>
+        <a class="nav-pill nav-about" data-route="about" href="#about">About</a>
+      </nav>
+    </header>
+
+    <!-- Swapped instantaneously by js/main.js -->
+    <main id="app-view" class="main-container"></main>
+
+    <footer class="site-footer">
+      <div class="footer-dots" aria-hidden="true">
+        <span class="dot dot-pink"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-mint"></span>
+        <span class="dot dot-sky"></span>
+        <span class="dot dot-lavender"></span>
+      </div>
+      <p class="footer-text">Quanti-mons Q-Dex · Born on IBM Quantum Hardware · Gotta scan 'em all!</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

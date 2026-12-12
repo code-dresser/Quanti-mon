@@ -1,0 +1,44 @@
+<section class="dex-grid" aria-label="Creature Dex">
+  <div class="spotlight-column">
+    <div id="spotlight-card" class="spotlight-card" data-type="Water">
+      <div class="spotlight-topbar">
+        <span id="type-badge" class="type-badge">
+          <span class="type-dot" aria-hidden="true"></span>
+          <span id="type-badge-label">Water type</span>
+        </span>
+
+        <div class="stage-toggle" role="group" aria-label="Sprite pipeline stage">
+          <button class="stage-btn is-active" data-stage="remastered" type="button">Remastered</button>
+          <button class="stage-btn" data-stage="crisp" type="button">16c</button>
+          <button class="stage-btn" data-stage="raw" type="button">Raw QPU</button>
+        </div>
+      </div>
+
+      <div class="spotlight-stage">
+        <div class="creature-shadow" aria-hidden="true"></div>
+        <img id="spotlight-sprite" class="creature-sprite" src="" alt="Selected Quanti-mon sprite" />
+        <span id="stage-caption" class="stage-caption" hidden></span>
+      </div>
+    </div>
+
+    <div class="identity-row">
+      <div id="creature-number" class="info-pill number-pill">No. 001</div>
+      <div id="creature-name" class="info-pill name-pill">Loading...</div>
+    </div>
+
+    <div class="description-box">
+      <p id="creature-desc">Loading creature entry...</p>
+    </div>
+  </div>
+
+  <aside class="shelf-card" aria-label="Creature Shelf">
+    <div class="shelf-header">
+      <h2 class="shelf-title">Creature Shelf</h2>
+      <select id="type-filter" class="type-filter" aria-label="Filter creatures by type">
+        <option value="all">All types</option>
+      </select>
+    </div>
+
+    <div id="shelf-scroll" class="shelf-scroll" tabindex="0"></div>
+  </aside>
+</section>
