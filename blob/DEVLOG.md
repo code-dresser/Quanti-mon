@@ -7,6 +7,7 @@ This devlog documents the full engineering journey behind **Quanti-mons**—the 
 ![IBM Quantum](https://img.shields.io/badge/Hardware-IBM_Heron_(ibm__marrakesh)-6929C4?style=for-the-badge&logo=ibm)
 ![Qubits](https://img.shields.io/badge/Circuit-8_Qubits_%7C_160_Params-ff5c77?style=for-the-badge)
 ![Pipeline](https://img.shields.io/badge/Pipeline-ConvVAE_%2B_16c_Shader_%2B_Nano_Banana_3-4cd98c?style=for-the-badge)
+
 ---
 
 ## The Origin: A Hackathon Spark
@@ -27,7 +28,7 @@ The first instinct was the textbook approach — **Patch-QGAN**: split a tiny 16
 * **Why It Hit a Ceiling:**
   Patch boundaries created visible seams, 16×16 resolution left almost no room for readable creature anatomy (eyes, limbs, horns), and training a quantum generator directly in pixel space meant spending precious quantum capacity just learning that *"the background corners should be white."*
 
-![Early 16x16 Monochrome WGAN-GP & Patch-QGAN Grid](images\patch_qgan_monochrome_grid.png) 
+![Early 16x16 Monochrome WGAN-GP & Patch-QGAN Grid](images/patch_qgan_monochrome_grid.png) 
 
 
 *Figure 1: Early $16 \times 16$ monochrome experiments—a fun proof of concept, but too fragmented and low-res for a full-color Creature Dex.*
@@ -52,9 +53,9 @@ flowchart LR
 
 * **Architecture:** Residual encoder/decoder blocks (`GroupNorm` + `SiLU`) using nearest-neighbor upsampling + $3 \times 3$ convolutions instead of transposed convolutions to keep pixel grids crisp.
 * **Fighting VAE Blur on Pixel Art:** Standard L1/MSE VAEs smear 1px outlines and eyes into mush. I solved this with three targeted training tricks:
-  1. **Foreground-Iighted L1 Loss:** Applies $3\times$ Iight to non-white pixels so the network cannot cheat by getting an easy low loss on the white background.
+  1. **Foreground-weighted L1 Loss:** Applies $3\times$ weight to non-white pixels so the network cannot cheat by getting an easy low loss on the white background.
   2. **Edge L1 Loss:** Explicitly matches horizontal and vertical pixel differences ($\Delta_x, \Delta_y$) to preserve sharp 1px outlines and eyes.
-  3. **Delayed PatchGAN Sharpening:** A spectral-normed `PatchDiscriminator32` (Hinge loss) stays off for the first 40 epochs while reconstruction stabilizes, then ramps in smoothly over 20 epochs alongside a tiny KL Iight ($\beta = 10^{-4}$).
+  3. **Delayed PatchGAN Sharpening:** A spectral-normed `PatchDiscriminator32` (Hinge loss) stays off for the first 40 epochs while reconstruction stabilizes, then ramps in smoothly over 20 epochs alongside a tiny KL weight ($\beta = 10^{-4}$).
 * **Why a Naive Gaussian Prior Wasn't Enough:** Decoding random draws from a naive Gaussian prior in 24D space (`prior_vs_noisy.png`) still produced blurry, off-manifold blobs—proving that the real sprites lived on a structured, non-Gaussian manifold inside $\mathbb{R}^{24}$. That gave the quantum generator a clear job: **learn that exact 24D latent manifold.**
 
 ---
@@ -73,7 +74,7 @@ With `ConvVAE32` frozen, I trained an 8-qubit parameterized quantum circuit (`Qu
 ### Quantum vs. Classical: Does the Quantum Circuit Actually Pull Its Weight?
 
 A fair criticism of hybrid QML projects is: *"Isn't the classical VAE doing all the work?"*
-To test whether the 8-qubit generator genuinely learned the latent distribution—rather than just outputting random noise that the VAE decoded, I tracked multi-scale RBF Maximum Mean Discrepancy ($\sigma \in \{1, 2, 4, 8\}$, loIr is better) every 10 epochs and restored the best checkpoint. On 512 held-out test draws, the 160-parameter quantum generator was benchmarked against a naive Gaussian prior, a parameter-matched classical MLP (`8 → 4 → 24`, 156 params), and an unconstrained classical MLP (`8 → 64 → 64 → 24`, ~6.3k params):
+To test whether the 8-qubit generator genuinely learned the latent distribution—rather than just outputting random noise that the VAE decoded—I tracked multi-scale RBF Maximum Mean Discrepancy ($\sigma \in \{1, 2, 4, 8\}$, lower is better) every 10 epochs and restored the best checkpoint. On 512 held-out test draws, the 160-parameter quantum generator was benchmarked against a naive Gaussian prior, a parameter-matched classical MLP (`8 → 4 → 24`, 156 params), and an unconstrained classical MLP (`8 → 64 → 64 → 24`, ~6.3k params):
 
 | Generator Architecture | Trainable Parameters | Held-Out MMD ($\downarrow$) | Notes |
 | :--- | :---: | :---: | :--- |
@@ -81,7 +82,8 @@ To test whether the 8-qubit generator genuinely learned the latent distribution�
 | Classical Baseline (Matched Size) | 156 | 0.0661 | ~10× worse MMD at the same parameter budget |
 | Classical Baseline (Unconstrained MLP) | ~6,300 | 0.0051 | Slightly better, but requires ~39× more parameters |
 
-At nearly identical parameter counts (`160` vs. `156`), the entangled 8-qubit circuit achieved an **order-of-magnitude lower MMD** (`0.0062` vs. `0.0661`), nearly matching a classical network with **37$\times$ more parameters**.
+At nearly identical parameter counts (`160` vs. `156`), the entangled 8-qubit circuit achieved an **order-of-magnitude lower MMD** (`0.0062` vs. `0.0661`), nearly matching a classical network with **39$\times$ more parameters**.
+
 ---
 
 ## Act IV — Fighting Blobbiness (`d1` / `d5`) & Muddiness (K-Means)
@@ -101,9 +103,9 @@ Early VAE/latent decodes suffered from classic "average-face" syndrome—limbs m
   * **Silhouette Complexity ($P / \sqrt{A}$):** 4-connected boundary edge count divided by $\sqrt{\text{area}}$. A featureless square/blob scores $\approx 4.0$, whereas a limbed creature scores $5.5\text{–}7.8$ (capped at $8.2$ so jagged static cannot game the score).
   * **Footprint & Cohesion:** Keeps foreground area within $[17\%, 56\%]$ and requires $\ge 80\%$ of foreground pixels to belong to a single 8-connected body.
   * **Vibrancy:** Rewards bold foreground chroma.
-* **Greedy Latent Spacing:** When curating the Top-25 QPU roster from a 256-candidate pool (with mild input truncation $u \in [-0.88\pi, 0.88\pi]^8$), the selector enforces a minimum pairwise $L_2$ distance ($\ge \max(3.2, 1.45 \times \text{median real } d_1)$) so the final Dex has zero near-clones. The same selector poIrs the on-demand **Personal Quanti-mon** mode—hashing any trainer name via SHA-256 into a 32-draw quantum mini-pool and returning the single highest-appeal pick.
+* **Greedy Latent Spacing:** When curating the Top-25 QPU roster from a 256-candidate pool (with mild input truncation $u \in [-0.88\pi, 0.88\pi]^8$), the selector enforces a minimum pairwise $L_2$ distance ($\ge \max(3.2, 1.45 \times \text{median real } d_1)$) so the final Dex has zero near-clones. The same selector powers the on-demand **Personal Quanti-mon** mode—hashing any trainer name via SHA-256 into a 32-draw quantum mini-pool and returning the single highest-appeal pick.
 
-![Goldilocks Anti-Blob Top-25 Roster](images\goldilocks_antiblob_top25.png)
+![Goldilocks Anti-Blob Top-25 Roster](images/goldilocks_antiblob_top25.png)
 *Figure 2: The Goldilocks Anti-Blob Top-25 roster—combining $d_1$/$d_5$ manifold filtering with $P/\sqrt{A}$ silhouette complexity to pull distinct, limbed creatures out of the 24D latent space.*
 
 ### Enemy #2: Muddiness (Palette Snapping & K-Means)
@@ -113,7 +115,9 @@ Even with crisp silhouettes, a convolutional decoder naturally outputs continuou
 To fix this deterministically , I built a **16-Color Crisp Pixel Shader**:
 1. **K-Means Palette Quantization:** Extracts the 16 dominant colors of each raw 32×32 QPU decode and snaps every foreground pixel to its nearest cluster center, instantly killing color mud.
 2. **Automatic Dark Outlining:** Traces the foreground silhouette with a 1px dark outline so every creature reads cleanly like a Game Boy Advance / Nintendo DS sprite.
-![Raw QPU vs 16c Crisp Shader](images\preset_shootout.png)
+![Raw QPU vs 16c Crisp Shader](images/preset_shootout.png)
+*Figure 3: Raw $32 \times 32$ Conv-VAE decodes compared against the deterministic 16-color K-Means pixel shader and automatic dark outlining.*
+
 ---
 
 ## Act V — Running on Real IBM Quantum Hardware (`ibm_marrakesh`)
@@ -123,11 +127,12 @@ With the trained weights and Top-25 anti-blob seeds exported to pure JSON, I exe
 Real quantum hardware isn't a noiseless simulator: gate errors and readout noise gently attenuate Pauli expectation values toward zero, creating a measurable latent drift $\Delta z = \| z_{\text{QPU}} - z_{\text{sim}} \|_2$ on every creature slot.
 
 ![Simulator vs IBM Marrakesh Observable Drift](images/observable_drift.png)
-*Figure 3: Simulator vs. real `ibm_marrakesh` QPU expectation values—hardware noise attenuates extreme amplitudes slightly while preserving the core latent structure.*
+*Figure 4: Simulator vs. real `ibm_marrakesh` QPU expectation values—hardware noise attenuates extreme amplitudes slightly while preserving the core latent structure.*
 
 Because the `ConvVAE32` latent space is smooth, this small hardware drift didn't ruin the creatures—it acted like a subtle, physical perturbation on the creature's traits.
 
 All 25 QPU-generated latent vectors and their hardware telemetry are archived in `assets/qpu_results/ibm_qpu_top25.json`.
+
 ---
 
 ## Act VI — Guided Post-Processing (Nano Banana 3 + Transparency)
@@ -145,18 +150,18 @@ At 32×32, the deterministic **16c Shader** sprites are genuinely charming and f
 * **Highlight-Safe Transparency:** To let creatures bob freely over animated sunbursts and pixel habitats, I wrote a local RGBA background stripper (`strip_white_background`). Instead of naive global white thresholding (which punches holes in white wool, eyes, and blades), it runs an exterior border flood-fill + outline-guarded interior hole check + 2px anti-aliasing defringe.
 
 ![3-Stage QPU Roster Comparison](images/qpu_3stage_roster_2.png)
-*Figure 4: The complete 25-creature `ibm_marrakesh` roster across all three stages: Raw QPU Decode → 16c Deterministic Shader → Remastered Pixel Art.*
+*Figure 5: The complete 25-creature `ibm_marrakesh` roster across all three stages: Raw QPU Decode → 16c Deterministic Shader → Remastered Pixel Art.*
 
 ![Transparency QA Sheet](images/transparency_qa_grid.png)
-*Figure 5: Transparency QA sheet on a dark slate checkerboard—verifying clean cutouts with zero white halos and intact interior white highlights.*
+*Figure 6: Transparency QA sheet on a dark slate checkerboard—verifying clean cutouts with zero white halos and intact interior white highlights.*
 
 ---
 
-## 8. Putting It All Together: The $0-Cost Q-Dex
+## Epilogue — Putting It All Together: The $0-Cost Q-Dex
 
 To showcase the creatures with a playful, handheld-console aesthetic (and keep hosting strictly `$0/month`), the frontend was built as a **modular Vanilla HTML/CSS/JS Single-Page Application**:
 
-* **Zero Build Step, Instant Transitions:** Hash-based routing (`#home`, `#dex`, `#about`) caches lightIight HTML partials in memory so switching screens is instantaneous with zero page reloads.
+* **Zero Build Step, Instant Transitions:** Hash-based routing (`#home`, `#dex`, `#about`) caches lightweight HTML partials in memory so switching screens is instantaneous with zero page reloads.
 * **Full Transparency Into the Pipeline:** Every creature card in the Q-Dex includes a live **`Remastered | 16c | Raw QPU`** toggle—so anyone browsing the cute pixel art is always one click away from seeing the exact raw $32 \times 32$ `ibm_marrakesh` output underneath.
 
 ### What's Next?
