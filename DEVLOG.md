@@ -28,7 +28,7 @@ The first instinct was the textbook approach — **Patch-QGAN**: split a tiny 16
 * **Why It Hit a Ceiling:**
   Patch boundaries created visible seams, 16×16 resolution left almost no room for readable creature anatomy (eyes, limbs, horns), and training a quantum generator directly in pixel space meant spending precious quantum capacity just learning that *"the background corners should be white."*
 
-![Early 16x16 Monochrome WGAN-GP & Patch-QGAN Grid](images/patch_qgan_monochrome_grid.png) 
+![Early 16x16 Monochrome WGAN-GP & Patch-QGAN Grid](docs/images/patch_qgan_monochrome_grid.png) 
 
 
 *Figure 1: Early $16 \times 16$ monochrome experiments—a fun proof of concept, but too fragmented and low-res for a full-color Creature Dex.*
@@ -105,7 +105,7 @@ Early VAE/latent decodes suffered from classic "average-face" syndrome—limbs m
   * **Vibrancy:** Rewards bold foreground chroma.
 * **Greedy Latent Spacing:** When curating the Top-25 QPU roster from a 256-candidate pool (with mild input truncation $u \in [-0.88\pi, 0.88\pi]^8$), the selector enforces a minimum pairwise $L_2$ distance ($\ge \max(3.2, 1.45 \times \text{median real } d_1)$) so the final Dex has zero near-clones. The same selector powers the on-demand **Personal Quanti-mon** mode—hashing any trainer name via SHA-256 into a 32-draw quantum mini-pool and returning the single highest-appeal pick.
 
-![Goldilocks Anti-Blob Top-25 Roster](images/goldilocks_antiblob_top25.png)
+![Goldilocks Anti-Blob Top-25 Roster](docs/images/goldilocks_antiblob_top25.png)
 *Figure 2: The Goldilocks Anti-Blob Top-25 roster—combining $d_1$/$d_5$ manifold filtering with $P/\sqrt{A}$ silhouette complexity to pull distinct, limbed creatures out of the 24D latent space.*
 
 ### Enemy #2: Muddiness (Palette Snapping & K-Means)
@@ -115,7 +115,7 @@ Even with crisp silhouettes, a convolutional decoder naturally outputs continuou
 To fix this deterministically , I built a **16-Color Crisp Pixel Shader**:
 1. **K-Means Palette Quantization:** Extracts the 16 dominant colors of each raw 32×32 QPU decode and snaps every foreground pixel to its nearest cluster center, instantly killing color mud.
 2. **Automatic Dark Outlining:** Traces the foreground silhouette with a 1px dark outline so every creature reads cleanly like a Game Boy Advance / Nintendo DS sprite.
-![Raw QPU vs 16c Crisp Shader](images/preset_shootout.png)
+![Raw QPU vs 16c Crisp Shader](docs/images/preset_shootout.png)
 *Figure 3: Raw $32 \times 32$ Conv-VAE decodes compared against the deterministic 16-color K-Means pixel shader and automatic dark outlining.*
 
 ---
@@ -126,7 +126,7 @@ With the trained weights and Top-25 anti-blob seeds exported to pure JSON, I exe
 
 Real quantum hardware isn't a noiseless simulator: gate errors and readout noise gently attenuate Pauli expectation values toward zero, creating a measurable latent drift $\Delta z = \| z_{\text{QPU}} - z_{\text{sim}} \|_2$ on every creature slot.
 
-![Simulator vs IBM Marrakesh Observable Drift](images/observable_drift.png)
+![Simulator vs IBM Marrakesh Observable Drift](docs/images/observable_drift.png)
 *Figure 4: Simulator vs. real `ibm_marrakesh` QPU expectation values—hardware noise attenuates extreme amplitudes slightly while preserving the core latent structure.*
 
 Because the `ConvVAE32` latent space is smooth, this small hardware drift didn't ruin the creatures—it acted like a subtle, physical perturbation on the creature's traits.
@@ -149,10 +149,10 @@ At 32×32, the deterministic **16c Shader** sprites are genuinely charming and f
 
 * **Highlight-Safe Transparency:** To let creatures bob freely over animated sunbursts and pixel habitats, I wrote a local RGBA background stripper (`strip_white_background`). Instead of naive global white thresholding (which punches holes in white wool, eyes, and blades), it runs an exterior border flood-fill + outline-guarded interior hole check + 2px anti-aliasing defringe.
 
-![3-Stage QPU Roster Comparison](images/qpu_3stage_roster_2.png)
+![3-Stage QPU Roster Comparison](docs/images/qpu_3stage_roster_2.png)
 *Figure 5: The complete 25-creature `ibm_marrakesh` roster across all three stages: Raw QPU Decode → 16c Deterministic Shader → Remastered Pixel Art.*
 
-![Transparency QA Sheet](images/transparency_qa_grid.png)
+![Transparency QA Sheet](docs/images/transparency_qa_grid.png)
 *Figure 6: Transparency QA sheet on a dark slate checkerboard—verifying clean cutouts with zero white halos and intact interior white highlights.*
 
 ---
