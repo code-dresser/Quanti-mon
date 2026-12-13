@@ -1170,3 +1170,454 @@ body.is-centered-view .main-container {
     animation: none;
   }
 }
+
+/* =========================================================
+   HABITATS PAGE (Region Overworld Map + Wildlife Live Cams)
+   ========================================================= */
+.habitats-shell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Exact 16:9 console screen so percentage map pins always stay pixel-accurate */
+.habitat-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 26px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 7px 0 var(--ink);
+  overflow: hidden;
+  background: #2e7ca8;
+}
+
+.habitat-viewport[hidden] {
+  display: none;
+}
+
+.habitat-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* --- Region Map HUD & Pulsing Biome Pins --- */
+.map-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.map-title-pill,
+.map-hint-pill {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(53, 63, 99, 0.35);
+}
+
+.map-title-pill {
+  background: #fff2a6;
+  color: var(--ink);
+  font-size: 0.92rem;
+  padding: 4px 14px;
+}
+
+.map-hint-pill {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 0.78rem;
+  padding: 4px 12px;
+}
+
+.map-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.14s ease, z-index 0s;
+}
+
+.map-pin:hover,
+.map-pin:focus-visible {
+  transform: translate(-50%, calc(-100% - 5px)) scale(1.06);
+  z-index: 10;
+  outline: none;
+}
+
+.pin-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 3px 6px 3px 11px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow:
+    0 4px 0 var(--ink),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+  transition: background 0.14s ease;
+}
+
+.map-pin:hover .pin-label {
+  background: var(--pin-accent, #fff099);
+}
+
+.pin-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--pin-accent, #fff099);
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 0.74rem;
+  line-height: 1;
+}
+
+.map-pin:hover .pin-count {
+  background: #ffffff;
+}
+
+.map-pin.is-quiet .pin-count {
+  background: #e7ecf7;
+}
+
+.pin-beacon {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--pin-accent, #ff5c77);
+  border: 3px solid var(--ink);
+  box-shadow: 0 2px 0 rgba(53, 63, 99, 0.45);
+}
+
+.pin-beacon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  animation: pin-pulse 2.2s ease-out infinite;
+  animation-delay: var(--pulse-delay, 0s);
+}
+
+@keyframes pin-pulse {
+  0%   { transform: scale(0.65); opacity: 0.95; }
+  100% { transform: scale(1.9);  opacity: 0; }
+}
+
+/* --- Wildlife Live-Cam HUD --- */
+.cam-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 1;
+}
+
+
+.cam-missing[hidden] {
+  display: none;
+}
+
+.cam-missing p {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 10px 18px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.cam-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at center, transparent 62%, rgba(22, 28, 52, 0.28) 100%);
+}
+
+.cam-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 120;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cam-back-btn {
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  background: #ffd447;
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 4px 0 var(--ink),
+    inset 0 2.5px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.cam-back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 var(--ink),
+    inset 0 2.5px 0 rgba(255, 255, 255, 0.6);
+}
+
+.cam-back-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.cam-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(25, 31, 56, 0.86);
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 0 rgba(20, 26, 48, 0.45);
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff4763;
+  box-shadow: 0 0 8px #ff4763;
+  animation: live-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+.live-label {
+  color: #ff8599;
+  font-weight: 700;
+}
+
+.cam-sep {
+  opacity: 0.45;
+}
+
+
+/* --- Roaming Quanti-mons Stage --- */
+.cam-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.cam-actor {
+  position: absolute;
+  transform: translate(-50%, -88%) scale(var(--actor-scale, 1));
+  width: clamp(74px, 11.5%, 120px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.14s ease;
+}
+
+.cam-actor:hover,
+.cam-actor:focus-visible {
+  z-index: 110 !important;
+  filter: brightness(1.06);
+  outline: none;
+}
+
+.cam-actor-shadow {
+  position: absolute;
+  bottom: 7%;
+  width: 62%;
+  height: 12%;
+  border-radius: 50%;
+  background: rgba(20, 26, 48, 0.34);
+  animation: shadow-pulse var(--bob-dur, 2.3s) ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+}
+
+.cam-actor-flip {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.cam-actor-flip.is-flipped {
+  transform: scaleX(-1);
+}
+
+.cam-actor-sprite {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 3px 0 rgba(20, 26, 48, 0.25));
+  animation: idle-bounce var(--bob-dur, 2.3s) ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cam-actor-tag {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translate(-50%, 4px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  background: #ffffff;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.cam-actor:hover .cam-actor-tag,
+.cam-actor:focus-visible .cam-actor-tag {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* --- Bottom Camera Info & Channel Bar --- */
+.cam-hud-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 120;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cam-info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(25, 31, 56, 0.84);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  padding: 4px 10px 4px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cam-count-badge {
+  background: #4cd98c;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+
+.cam-count-badge.is-quiet {
+  background: #d8dff0;
+  color: var(--ink);
+}
+
+
+
+/* Single-screen 1080p desktop viewport fit while keeping exact 16:9 ratio */
+@media (min-width: 901px) {
+  .habitat-viewport {
+    width: min(100%, calc((100dvh - 235px) * 16 / 9));
+    max-width: 1020px;
+  }
+}
+
+@media (max-width: 720px) {
+  .map-hint-pill,
+  .cam-info-pill {
+    display: none;
+  }
+
+  .pin-label {
+    font-size: 0.72rem;
+    padding: 2px 5px 2px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-beacon::after,
+  .live-dot,
+  .cam-actor-sprite,
+  .cam-actor-shadow {
+    animation: none;
+  }
+}

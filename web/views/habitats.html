@@ -1,8 +1,53 @@
-<section class="placeholder-card">
-  <h1>Habitats — Coming Next</h1>
-  <p>
-    Pixel-art biomes (Crystal Cavern, Ember Highlands, Whispering Canopy,
-    Frost Peak, and Starlight Meadow) with animated Quanti-mons roaming each landscape.
-  </p>
-  <a class="cta-btn cta-pink" href="#dex">Back to the Q-Dex</a>
+<section class="habitats-shell" aria-label="Quanti-mon Habitats">
+  <!-- MODE 1: Region Overworld Map -->
+  <div id="habitat-map-view" class="habitat-viewport habitat-viewport--map">
+    <img
+      class="habitat-bg"
+      src="assets/habitats/region_map.png"
+      alt="Quanti-mon Archipelago Region Map"
+    />
+
+    <div class="map-hud-top">
+      <span class="map-title-pill">Quanti-mon Archipelago</span>
+      <span class="map-hint-pill">Select a biome to open its live cam</span>
+    </div>
+
+    <div id="map-pins" class="map-pins" aria-label="Habitat camera pins">
+      <!-- Populated by js/habitats.js -->
+    </div>
+  </div>
+
+  <!-- MODE 2: Wildlife Live-Cam View -->
+  <div id="habitat-cam-view" class="habitat-viewport habitat-viewport--cam" hidden>
+    <img id="cam-bg" class="habitat-bg" src="" alt="" />
+    <div id="cam-missing" class="cam-missing" hidden>
+      <p id="cam-missing-text">Landscape image not added yet.</p>
+    </div>
+
+    <!-- Ultra-subtle CRT/wildlife-cam texture -->
+    <div class="cam-scanlines" aria-hidden="true"></div>
+
+    <div class="cam-hud-top">
+      <a class="cam-back-btn" href="#habitats">← Region Map</a>
+
+      <div class="cam-live-pill" aria-live="off">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="live-label">LIVE</span>
+        <span class="cam-sep" aria-hidden="true">·</span>
+        <span id="cam-code">CAM-01</span>
+        <span class="cam-sep" aria-hidden="true">·</span>
+        <span id="cam-name">FROST PEAK</span>
+      </div>
+    </div>
+
+<!-- Depth-sorted animated Quanti-mons roaming the terrain -->
+    <div id="cam-stage" class="cam-stage" aria-label="Quanti-mons spotted on live camera"></div>
+
+    <div class="cam-hud-bottom">
+      <div class="cam-info-pill">
+        <span id="cam-desc">Observing wild Quanti-mons...</span>
+        <span id="cam-count" class="cam-count-badge">0 spotted</span>
+      </div>
+    </div>
+  </div>
 </section>

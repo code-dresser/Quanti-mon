@@ -2,12 +2,13 @@ import { mountHome } from "./home.js";
 import { mountDex } from "./dex.js";
 import { loadCreatures } from "./store.js";
 import { mountAbout } from "./about.js";
+import { mountHabitats } from "./habitats.js";
 const ROUTES = {
   home:     { file: "views/home.html",     title: "Quanti-mons — Creature Dex", centered: true,  mount: mountHome },
   dex:      { file: "views/dex.html",      title: "Q-Dex — Quanti-mons",        centered: false, mount: mountDex },
-  habitats: { file: "views/habitats.html", title: "Habitats — Quanti-mons",     centered: true },
+  habitats: { file: "views/habitats.html", title: "Habitats — Quanti-mons",     centered: true,  mount: mountHabitats },
   trainers: { file: "views/trainers.html", title: "Trainers — Quanti-mons",     centered: true },
-  about:    { file: "views/about.html",    title: "About — Quanti-mons",        centered: true, mount: mountAbout},
+  about:    { file: "views/about.html",    title: "About — Quanti-mons",        centered: true,  mount: mountAbout},
 };
 
 const appView = document.getElementById("app-view");
