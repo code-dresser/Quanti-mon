@@ -11,12 +11,50 @@ const ROUTES = {
   about:    { file: "views/about.html",    title: "About — Quanti-mons",        centered: true,  mount: mountAbout},
 };
 
+
+const HABITAT_BACKDROPS = [
+  "assets/habitats/region_map.webp",
+  "assets/habitats/frost_peak.webp",
+  "assets/habitats/whispering_canopy.webp",
+  "assets/habitats/ember_highlands.webp",
+  "assets/habitats/starlight_meadow.webp",
+  "assets/habitats/crystal_cavern.webp",
+];
+
 const appView = document.getElementById("app-view");
 const navPills = document.querySelectorAll(".nav-pill[data-route]");
 const viewCache = new Map();
 
 let activeCleanup = null;
 let navToken = 0;
+
+
+function prefetchImage(src) {
+  if (imageCache.has(src)) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = src;
+  imageCache.set(src, img);
+  if (typeof img.decode === "function") {
+    img.decode().catch(() => {});
+  }
+}
+
+function prefetchHabitats() {
+  // Respect mobile Data Saver mode so we don't burn metered bandwidth unasked
+  if (navigator.connection?.saveData) return;
+
+  // Warm the overworld map first, then decode the 5 biome cams during idle time
+  const [regionMap, ...biomes] = HABITAT_BACKDROPS;
+  prefetchImage(regionMap);
+
+  const warmBiomes = () => biomes.forEach(prefetchImage);
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(warmBiomes, { timeout: 2500 });
+  } else {
+    setTimeout(warmBiomes, 600);
+  }
+}
 
 function parseHash() {
   const cleaned = window.location.hash.replace(/^#\/?/, "");
@@ -81,4 +119,5 @@ window.addEventListener("hashchange", navigate);
 navigate().then(() => {
   loadCreatures().catch(() => {});
   Object.keys(ROUTES).forEach((r) => fetchView(r).catch(() => {}));
+  prefetchHabitats();
 });
