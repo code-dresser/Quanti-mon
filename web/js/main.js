@@ -24,7 +24,7 @@ const HABITAT_BACKDROPS = [
 const appView = document.getElementById("app-view");
 const navPills = document.querySelectorAll(".nav-pill[data-route]");
 const viewCache = new Map();
-
+const imageCache = new Map();
 let activeCleanup = null;
 let navToken = 0;
 
