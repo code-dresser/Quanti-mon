@@ -5,3 +5,4 @@
 .venv*/
 src/*/__pycache__/
 assets/refined/**/*.png
+__pycache__/

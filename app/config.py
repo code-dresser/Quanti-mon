@@ -9,6 +9,9 @@ WEIGHTS_PATH = Path(
 VAE_CKPT_PATH = Path(
     os.getenv("VAE_CKPT_PATH", ROOT / "checkpoints/conv_vae_gan_32.pt")
 )
+# Uses /data on Modal Volume in production, ./data/dex_vol when testing locally
+DATA_DIR = Path(os.getenv("DEX_DATA_DIR", ROOT / "data/dex_vol"))
+
 
 ALLOWED_ORIGINS = [
     "https://code-dresser.github.io",
@@ -20,6 +23,9 @@ ALLOWED_ORIGINS = [
 REMASTER_MODEL = os.getenv("REMASTER_MODEL", "google/gemini-nano-banana-3")
 REMASTER_RESOLUTION = os.getenv("REMASTER_RESOLUTION", "1K")
 LORE_MODEL = os.getenv("LORE_MODEL", "google/gemini-3.5-flash-lite")
+# Static Q-Dex holds #001..#025; community catches begin at #026
+DEX_START_NUMBER = 25
+PENDING_TTL_S = 3600  # Unregistered previews stay claimable for 1 hour
 
 # Cost & abuse guardrails
 IP_RATE_LIMIT_MAX = int(os.getenv("IP_RATE_LIMIT_MAX", "5"))
