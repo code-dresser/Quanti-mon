@@ -35,11 +35,30 @@ class QuantumMetrics(BaseModel):
     color_corr: float | None = None
     
 class FishResponse(BaseModel):
-    seed: str
-    seed_hash: str
-    cached: bool = False
-    remastered_ok: bool
-    lore: CreatureLore
+    catch_token: str | None = None  # Present when unregistered; pass to /api/register
+    registered: bool = False
+    dex_number: int | None = None   # Filled if this seed is already in the global Q-Dex
+    dex_id: str | None = None
+    name: str
+    type: str
+    habitat: str
+    description: str
     sprites: SpriteStages
-    metrics: QuantumMetrics
-    quantum_angles: list[float]
+    
+    
+class RegisterRequest(BaseModel):
+    catch_token: str = Field(min_length=8, max_length=64)
+
+
+class DexEntry(BaseModel):
+    dex_number: int
+    dex_id: str
+    name: str
+    type: str
+    habitat: str
+    description: str
+    sprites: SpriteStages
+
+
+class DexListResponse(BaseModel):
+    creatures: list[DexEntry]
