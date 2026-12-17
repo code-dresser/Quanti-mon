@@ -1,5 +1,7 @@
 import { loadCreatures, spritePath, store } from "./store.js";
 
+const PAGE_SIZE = 20;
+
 const STAGE_CAPTIONS = {
   remastered: "",
   crisp: "Deterministic 16-color pixel shader",
@@ -20,12 +22,30 @@ export async function mountDex(root, requestedId = null) {
     stageButtons: root.querySelectorAll(".stage-btn"),
   };
 
+  // Inject pagination bar directly inside .shelf-card (no dex.html changes needed)
+  const paginationBar = document.createElement("div");
+  paginationBar.className = "shelf-pagination";
+  paginationBar.hidden = true;
+  paginationBar.innerHTML = `
+    <button type="button" class="page-btn" data-dir="prev">← Prev</button>
+    <span class="page-indicator"></span>
+    <button type="button" class="page-btn" data-dir="next">Next →</button>
+  `;
+  els.shelfScroll.parentElement.appendChild(paginationBar);
+
+  const prevBtn = paginationBar.querySelector('[data-dir="prev"]');
+  const nextBtn = paginationBar.querySelector('[data-dir="next"]');
+  const pageIndicator = paginationBar.querySelector(".page-indicator");
+
   let filtered = [];
+  let currentPage = 0;
 
   const getFiltered = () =>
     store.typeFilter === "all"
       ? [...store.creatures]
       : store.creatures.filter((c) => c.type === store.typeFilter);
+
+  const getTotalPages = () => Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
 
   const populateTypeFilter = () => {
     const counts = new Map();
@@ -71,29 +91,35 @@ export async function mountDex(root, requestedId = null) {
     }
   };
 
-  const selectCreature = (id, animateSwitch = false) => {
-    const creature = store.creatures.find((c) => c.id === id);
-    if (!creature) return;
-
-    store.selectedId = id;
-    updateSpotlight(creature, animateSwitch);
-
-    els.shelfScroll.querySelectorAll(".shelf-item[data-id]").forEach((el) => {
-      const active = el.dataset.id === id;
-      el.classList.toggle("is-selected", active);
-      if (active) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    });
-  };
-
-  const renderShelf = () => {
-    els.shelfScroll.innerHTML = "";
-    if (filtered.length === 0) {
-      els.shelfScroll.innerHTML = `<p class="shelf-empty">No creatures found for this type.</p>`;
+  const renderPagination = () => {
+    const totalPages = getTotalPages();
+    if (totalPages <= 1) {
+      paginationBar.hidden = true;
       return;
     }
 
-    const items = [...filtered];
-    if (store.typeFilter === "all") {
+    paginationBar.hidden = false;
+    prevBtn.disabled = currentPage <= 0;
+    nextBtn.disabled = currentPage >= totalPages - 1;
+    pageIndicator.textContent = `Page ${currentPage + 1} / ${totalPages}`;
+  };
+
+  const renderShelf = () => {
+    const totalPages = getTotalPages();
+    currentPage = Math.min(Math.max(0, currentPage), totalPages - 1);
+
+    els.shelfScroll.innerHTML = "";
+    if (filtered.length === 0) {
+      els.shelfScroll.innerHTML = `<p class="shelf-empty">No creatures found for this type.</p>`;
+      renderPagination();
+      return;
+    }
+
+    const start = currentPage * PAGE_SIZE;
+    const items = filtered.slice(start, start + PAGE_SIZE);
+    const isLastPage = currentPage === totalPages - 1;
+
+    if (store.typeFilter === "all" && isLastPage) {
       items.push({ isMystery: true });
     }
 
@@ -110,7 +136,7 @@ export async function mountDex(root, requestedId = null) {
           const link = document.createElement("a");
           link.className = "shelf-item is-mystery";
           link.href = "#trainers";
-          link.setAttribute("aria-label", "Summon a new Quanti-mon in Trainers");
+          link.setAttribute("aria-label", "Fish a new Quanti-mon in Trainers");
           link.innerHTML = `
             <span class="mystery-icon" aria-hidden="true">?</span>
             <span class="shelf-id">#???</span>
@@ -139,6 +165,31 @@ export async function mountDex(root, requestedId = null) {
       wrap.appendChild(plank);
       els.shelfScroll.appendChild(wrap);
     }
+
+    renderPagination();
+  };
+
+  const selectCreature = (id, animateSwitch = false) => {
+    const creature = store.creatures.find((c) => c.id === id);
+    if (!creature) return;
+
+    store.selectedId = id;
+    updateSpotlight(creature, animateSwitch);
+
+    const idx = filtered.findIndex((c) => c.id === id);
+    if (idx !== -1) {
+      const targetPage = Math.floor(idx / PAGE_SIZE);
+      if (targetPage !== currentPage) {
+        currentPage = targetPage;
+        renderShelf();
+      }
+    }
+
+    els.shelfScroll.querySelectorAll(".shelf-item[data-id]").forEach((el) => {
+      const active = el.dataset.id === id;
+      el.classList.toggle("is-selected", active);
+      if (active) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
   };
 
   const setStage = (stage) => {
@@ -158,9 +209,27 @@ export async function mountDex(root, requestedId = null) {
   els.typeFilter.addEventListener("change", () => {
     store.typeFilter = els.typeFilter.value;
     filtered = getFiltered();
+    currentPage = 0;
     renderShelf();
+    els.shelfScroll.scrollTop = 0;
     if (filtered.length && !filtered.some((c) => c.id === store.selectedId)) {
       selectCreature(filtered[0].id, true);
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if (currentPage > 0) {
+      currentPage -= 1;
+      renderShelf();
+      els.shelfScroll.scrollTop = 0;
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    if (currentPage < getTotalPages() - 1) {
+      currentPage += 1;
+      renderShelf();
+      els.shelfScroll.scrollTop = 0;
     }
   });
 
@@ -192,7 +261,6 @@ export async function mountDex(root, requestedId = null) {
     await loadCreatures();
     if (requestedId && store.creatures.some((c) => c.id === requestedId)) {
       store.selectedId = requestedId;
-      // Clear filter if the deep-linked creature isn't in the active filter
       if (store.typeFilter !== "all") {
         const picked = store.creatures.find((c) => c.id === requestedId);
         if (picked && picked.type !== store.typeFilter) {
@@ -203,15 +271,20 @@ export async function mountDex(root, requestedId = null) {
 
     populateTypeFilter();
     filtered = getFiltered();
+
+    const selectedIdx = filtered.findIndex((c) => c.id === store.selectedId);
+    if (selectedIdx !== -1) {
+      currentPage = Math.floor(selectedIdx / PAGE_SIZE);
+    }
+
     renderShelf();
     selectCreature(store.selectedId, false);
   } catch (err) {
-    console.error("Failed to load pokedex.json:", err);
+    console.error("Failed to load /api/dex:", err);
     els.creatureName.textContent = "Server Needed";
-    els.creatureDesc.textContent = "Run `python -m http.server -d web 8000` and open http://localhost:8000.";
+    els.creatureDesc.textContent = "Run `uvicorn app.main:app --reload --port 7860` and open http://127.0.0.1:7860.";
   }
 
-  // Cleanup function called automatically by main.js before switching views
   return () => {
     document.removeEventListener("keydown", onKeyDown);
   };

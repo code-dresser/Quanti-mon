@@ -6,30 +6,53 @@ export const store = {
   typeFilter: "all",
 };
 
+let loadPromise = null;
+
 export function spritePath(id, stage = "remastered") {
-  return `assets/sprites/${stage}/${id}.png`;
+  return `/api/sprites/${stage}/${id}.png`;
 }
 
 export async function loadCreatures() {
   if (store.loaded) return store.creatures;
+  if (loadPromise) return loadPromise;
 
-  const resp = await fetch("data/pokedex.json");
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  const raw = await resp.json();
-  const list = Array.isArray(raw) ? raw : raw.creatures || [];
+  loadPromise = fetch("/api/dex")
+    .then((resp) => {
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return resp.json();
+    })
+    .then((data) => {
+      store.creatures = (data.creatures || []).map((item) => ({
+        id: item.dex_id,
+        name: item.name,
+        type: item.type,
+        habitat: item.habitat,
+        description: item.description,
+      }));
 
-  store.creatures = list.map((item, idx) => ({
-    id: String(item.id || item.dex_id || String(idx + 1).padStart(3, "0")),
-    name: item.name || `Quanti-mon ${idx + 1}`,
-    type: item.type || "Normal",
-    habitat: item.habitat || "starlight-meadow",
-    description: item.description || "",
-  }));
+      if (!store.selectedId && store.creatures.length > 0) {
+        store.selectedId = store.creatures[0].id;
+      }
 
-  if (!store.selectedId && store.creatures.length > 0) {
-    store.selectedId = store.creatures[0].id;
-  }
+      store.loaded = true;
+      return store.creatures;
+    })
+    .catch((err) => {
+      loadPromise = null;
+      throw err;
+    });
 
-  store.loaded = true;
-  return store.creatures;
+  return loadPromise;
+}
+
+export function addRegisteredCreature(entry) {
+  if (!store.loaded) return;
+  if (store.creatures.some((c) => c.id === entry.dex_id)) return;
+  store.creatures.push({
+    id: entry.dex_id,
+    name: entry.name,
+    type: entry.type,
+    habitat: entry.habitat,
+    description: entry.description,
+  });
 }

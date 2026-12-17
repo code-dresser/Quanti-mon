@@ -1,7 +1,97 @@
-<section class="placeholder-card">
-  <h1>Trainer Summoner — Coming Soon</h1>
-  <p>
-    Draw a personal 8-qubit Quanti-mon and submit your fresh capture into the global Q-Dex.
-  </p>
-  <a class="cta-btn cta-pink" href="#dex">Back to the Q-Dex</a>
+<section class="trainers-grid" aria-label="Quantum Sea Fishing">
+  <!-- Left Column: Fishing Console -->
+  <article class="fishing-card">
+    <div class="fishing-head">
+      <h1 class="fishing-title">Quantum Sea Fishing</h1>
+      <span id="api-status" class="api-status-pill is-waking">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="api-status-text">Waking QPU…</span>
+      </span>
+    </div>
+
+    <p class="fishing-lead">
+      Cast a line into the 8-qubit latent sea. Enter your <strong>Trainer Name</strong> for a
+      personal deterministic catch, or leave it blank to pull a brand-new drifter from the quantum foam.
+    </p>
+
+    <form id="fish-form" class="fish-form" autocomplete="off">
+      <label class="fish-label" for="fish-seed">Trainer Name or Bait (optional)</label>
+      <div class="fish-input-row">
+        <input
+          id="fish-seed"
+          class="fish-input"
+          type="text"
+          maxlength="64"
+          placeholder="e.g. Ash, Misty, or leave blank…"
+        />
+
+      </div>
+
+      <button id="fish-submit" type="submit" class="cta-btn cta-pink fish-cast-btn">
+        Cast Quantum Line
+      </button>
+    </form>
+
+    <div id="fish-progress" class="fish-progress" hidden>
+      <span class="bobber-spinner" aria-hidden="true"></span>
+      <span id="fish-progress-text">Sampling 8-qubit amplitudes…</span>
+    </div>
+
+    <p id="fish-error" class="fish-error" role="alert" hidden></p>
+
+    <div class="fishing-notes">
+      <p><strong>How it works:</strong> 8-qubit circuit → 32×32 Conv-VAE → 16-color shader → Nano Banana remaster &amp; Vision Dex lore.</p>
+      <p>Happy with your catch? Hit <strong>Register to Q-Dex</strong> to claim the next permanent Dex number for everyone to see.</p>
+    </div>
+  </article>
+
+  <!-- Right Column: Catch Spotlight & Register Flow -->
+  <div class="catch-column">
+    <div id="catch-card" class="spotlight-card catch-card" data-type="Water">
+      <div class="spotlight-topbar">
+        <div id="catch-type-badge" class="type-badge" hidden>
+          <span class="type-dot" aria-hidden="true"></span>
+          <span id="catch-type-label">Water type</span>
+        </div>
+
+        <div id="catch-stage-toggle" class="stage-toggle" role="group" aria-label="Pipeline stage" hidden>
+          <button type="button" class="stage-btn is-active" data-stage="remastered">Remastered</button>
+          <button type="button" class="stage-btn" data-stage="crisp">16c</button>
+          <button type="button" class="stage-btn" data-stage="raw">Raw 32px</button>
+        </div>
+      </div>
+
+      <div class="spotlight-stage">
+        <div id="catch-placeholder" class="catch-placeholder">
+          <div class="catch-orb" aria-hidden="true">?</div>
+          <p id="catch-placeholder-text">Your catch will surface here!</p>
+        </div>
+
+        <div id="catch-shadow" class="creature-shadow" hidden></div>
+        <img id="catch-sprite" class="creature-sprite" src="" alt="" hidden />
+        <span id="catch-stage-caption" class="stage-caption" hidden></span>
+      </div>
+    </div>
+
+    <div class="identity-row">
+      <div id="catch-number" class="info-pill number-pill">No. ???</div>
+      <div id="catch-name" class="info-pill name-pill">Uncharted Catch</div>
+    </div>
+
+    <div class="description-box catch-desc-box">
+      <p id="catch-desc">
+        Cast your line on the left to reel in a fresh Quanti-mon from the Quantum Sea.
+      </p>
+      <span id="catch-habitat-pill" class="catch-habitat-pill" hidden></span>
+    </div>
+
+    <div id="catch-actions" class="catch-actions" hidden>
+      <button id="register-btn" type="button" class="cta-btn cta-mint cta-sm">
+        Register to Q-Dex
+      </button>
+      <span id="registered-badge" class="registered-badge" hidden>Registered!</span>
+      <a id="view-dex-link" class="cta-btn cta-pink cta-sm" href="#dex" hidden>View in Q-Dex</a>
+      <a id="visit-habitat-link" class="cta-btn cta-gold cta-sm" href="#habitats" hidden>Visit Habitat</a>
+    </div>
+  </div>
 </section>
