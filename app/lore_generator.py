@@ -28,7 +28,7 @@ def _sprite_preview_data_uri(img: Image.Image, size: int = 256) -> str:
     bg = Image.new("RGBA", rgba.size, (255,255,255,255))
     rgb = Image.alpha_composite(bg, rgba).convert("RGB")
     rgb = rgb.resize((size,size), Image.Resampling.LANCZOS)
-    buf = io.BytesIO
+    buf = io.BytesIO()
     rgb.save(buf, format="PNG", optimize=True)
     return f"data:image/png;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
 
