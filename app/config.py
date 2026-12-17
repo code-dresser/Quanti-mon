@@ -11,13 +11,8 @@ VAE_CKPT_PATH = Path(
 )
 # Uses /data on Modal Volume in production, ./data/dex_vol when testing locally
 DATA_DIR = Path(os.getenv("DEX_DATA_DIR", ROOT / "data/dex_vol"))
-
-
-ALLOWED_ORIGINS = [
-    "https://code-dresser.github.io",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-]
+WEB_DIR = ROOT / "web"
+SEED_DEX_PATH = WEB_DIR / "data/pokedex.json"
 
 # OpenRouter models (both use OPENROUTER_API_KEY)
 REMASTER_MODEL = os.getenv("REMASTER_MODEL", "google/gemini-nano-banana-3")

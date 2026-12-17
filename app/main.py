@@ -1,11 +1,12 @@
+import asyncio
 import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
-from app.config import ALLOWED_ORIGINS
+from app.config import WEB_DIR
 from app.dex_store import DexStore
 from app.pipeline import FishingPipeline, resolve_seed
 from app.quantum_engine import QuantumEngine
@@ -23,24 +24,17 @@ def _client_ip(request: Request) -> str:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    _runtime["store"] = DexStore()
-    _runtime["pipeline"] = FishingPipeline(QuantumEngine())
+    _runtime["store"] = await asyncio.to_thread(DexStore)
+    _runtime["pipeline"] = await asyncio.to_thread(
+        lambda: FishingPipeline(QuantumEngine())
+    )
     yield
     _runtime.clear()
 
 
-app = FastAPI(title="Quanti-mons Quantum Sea API", lifespan=lifespan)
+app = FastAPI(title="Quanti-mons", lifespan=lifespan)
 
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type"],
-)
-
-
-@app.get("/")
 @app.get("/health")
 def health():
     return {
@@ -49,17 +43,23 @@ def health():
         "ready": "pipeline" in _runtime,
         "remaster_enabled": bool(os.environ.get("OPENROUTER_API_KEY")),
     }
-    
+
+
 @app.get("/api/dex", response_model=DexListResponse)
-def list_comunity_dex():
+def list_dex():
     store: DexStore = _runtime["store"]
     return DexListResponse(creatures=store.list_creatures())
 
+
 @app.get("/api/sprites/{stage}/{dex_id}.png")
-def get_community_sprite(stage: str, dex_id: str):
+def get_sprite(stage: str, dex_id: str):
     store: DexStore = _runtime["store"]
-    path = store.get_sprite_path(stage,dex_id)
-    return FileResponse(path,media_type="image/png", headers={"Cache-Control": "public, max-age=31536000, immutable"})
+    path = store.get_sprite_path(stage, dex_id)
+    return FileResponse(
+        path,
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=31536000, immutable"},
+    )
 
 
 @app.post("/api/fish", response_model=FishResponse)
@@ -68,8 +68,6 @@ def fish_quantum_sea(req: FishRequest, request: Request):
     pipeline: FishingPipeline = _runtime["pipeline"]
 
     seed_text, seed_hash = resolve_seed(req.seed)
-
-    # Reuse existing registered or recent pending catch for the same seed (saves OpenRouter credits)
     existing = store.lookup_existing_seed(seed_hash)
     if existing is not None:
         return existing
@@ -91,3 +89,7 @@ def fish_quantum_sea(req: FishRequest, request: Request):
 def register_to_dex(req: RegisterRequest):
     store: DexStore = _runtime["store"]
     return store.register_catch(req.catch_token)
+
+
+# Mounted LAST so /health and /api/* take priority; serves web/index.html at /
+app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

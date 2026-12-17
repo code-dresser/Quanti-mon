@@ -9,7 +9,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
-
+import json
 from fastapi import HTTPException
 from PIL import Image
 
@@ -22,6 +22,8 @@ from app.config import (
     PENDING_TTL_S,
 )
 from app.schemas import CreatureLore, DexEntry, FishResponse, SpriteStages
+from app.config import SEED_DEX_PATH, WEB_DIR
+
 
 STAGES = ("raw", "crisp", "remastered")
 _DEX_ID_RE = re.compile(r"^\d{3,5}$")
@@ -106,13 +108,39 @@ class DexStore:
                 );
                 """
             )
-            # Start AUTOINCREMENT at 25 so the first community catch becomes #026
+            if SEED_DEX_PATH.exists():
+                raw = json.loads(SEED_DEX_PATH.read_text(encoding="utf-8"))
+                items = raw if isinstance(raw, list) else raw.get("creatures", [])
+                for idx, item in enumerate(items, start=1):
+                    num = int(item.get("dex_number") or item.get("dex_id") or item.get("id") or idx)
+                    dex_id = f"{num:03d}"
+                    conn.execute(
+                        """
+                        INSERT OR IGNORE INTO creatures
+                            (dex_number, seed_hash, name, type, habitat, description, has_remastered, created_utc)
+                        VALUES (?, ?, ?, ?, ?, ?, 1, '2026-12-01T00:00:00+00:00')
+                        """,
+                        (
+                            num,
+                            f"static-{dex_id}",
+                            item.get("name") or f"Quanti-mon {num}",
+                            item.get("type") or "Normal",
+                            item.get("habitat") or "starlight-meadow",
+                            item.get("description") or "",
+                        ),
+                    )
+
             row = conn.execute(
                 "SELECT seq FROM sqlite_sequence WHERE name = 'creatures'"
             ).fetchone()
             if row is None:
                 conn.execute(
                     "INSERT INTO sqlite_sequence (name, seq) VALUES ('creatures', ?)",
+                    (DEX_START_NUMBER,),
+                )
+            elif int(row["seq"]) < DEX_START_NUMBER:
+                conn.execute(
+                    "UPDATE sqlite_sequence SET seq = ? WHERE name = 'creatures'",
                     (DEX_START_NUMBER,),
                 )
             conn.commit()
@@ -378,10 +406,16 @@ class DexStore:
     def get_sprite_path(self, stage: str, dex_id: str) -> Path:
         if stage not in STAGES or not _DEX_ID_RE.fullmatch(dex_id):
             raise HTTPException(status_code=404, detail="Sprite not found")
-        path = self.sprites_dir / stage / f"{dex_id}.png"
-        # Graceful fallback if a local test catch was registered without Nano Banana
-        if not path.exists() and stage == "remastered":
-            path = self.sprites_dir / "crisp" / f"{dex_id}.png"
-        if not path.exists():
-            raise HTTPException(status_code=404, detail="Sprite not found")
-        return path
+        candidates = [
+            self.sprites_dir / stage / f"{dex_id}.png",
+            WEB_DIR / "assets/sprites" / stage / f"{dex_id}.png",
+        ]
+        if stage == "remastered":
+            candidates.extend([
+                self.sprites_dir / "crisp" / f"{dex_id}.png",
+                WEB_DIR / "assets/sprites/crisp" / f"{dex_id}.png",
+            ])
+        for path in candidates:
+            if path.exists():
+                return path
+        raise HTTPException(status_code=404, detail="Sprite not found")

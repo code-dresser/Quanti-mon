@@ -32,6 +32,10 @@ image = (
         remote_path="/root/src",
         ignore=["**/__pycache__", "**/*.pyc"],
     )
+    .add_local_dir(
+        ROOT / "web",
+        remote_path="/root/web",
+    )
     .add_local_file(
         ROOT / "assets/trained_weights/latent_qgan_8q_qpu_ready.json",
         remote_path="/root/assets/trained_weights/latent_qgan_8q_qpu_ready.json",
@@ -42,17 +46,18 @@ image = (
     )
 )
 
+
 @app.function(
     image=image,
     cpu=1.0,
     memory=2048,
     scaledown_window=60,
-    max_containers=1,  # Single writer keeps SQLite on the Modal Volume lock-free
+    max_containers=1,
     timeout=120,
     volumes={"/data": dex_volume},
     secrets=[modal.Secret.from_name("quantimons-secrets")],
 )
-@modal.concurrent(max_inputs=8)
+@modal.concurrent(max_inputs=50)
 @modal.asgi_app()
 def web():
     os.environ["DEX_DATA_DIR"] = "/data"
